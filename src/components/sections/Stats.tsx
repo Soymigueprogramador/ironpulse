@@ -1,9 +1,11 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import Container from "../common/Container";
 import PageSection from "../layout/PageSection";
 import { stats } from "../../data/stats";
 
 function Stats() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <PageSection>
       <Container>
@@ -11,14 +13,22 @@ function Stats() {
           {stats.map((stat, index) => (
             <motion.div
               key={stat.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={
+                shouldReduceMotion ? false : { opacity: 0, y: 16 }
+              }
+              whileInView={
+                shouldReduceMotion ? undefined : { opacity: 1, y: 0 }
+              }
               viewport={{ once: true, amount: 0.3 }}
-              transition={{
-                duration: 0.5,
-                delay: index * 0.1,
-                ease: "easeOut",
-              }}
+              transition={
+                shouldReduceMotion
+                  ? { duration: 0 }
+                  : {
+                      duration: 0.45,
+                      delay: index * 0.08,
+                      ease: [0.22, 1, 0.36, 1],
+                    }
+              }
               className="bg-slate-950 px-4 py-8 text-center sm:px-6 sm:py-10"
             >
               <span className="block text-3xl font-bold text-violet-500 sm:text-4xl lg:text-5xl">

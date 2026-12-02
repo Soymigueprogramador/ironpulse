@@ -15,9 +15,9 @@ function PlanCard({ plan }: PlanCardProps) {
 
   return (
     <article
-      className={`relative flex flex-col rounded-xl border p-6 transition-all duration-300 hover:-translate-y-1 ${
+      className={`relative flex h-full flex-col rounded-xl border p-6 transition-all duration-200 hover:-translate-y-1 motion-reduce:transform-none motion-reduce:transition-none ${
         plan.highlighted
-          ? "border-violet-500 bg-slate-900 shadow-lg shadow-violet-500/10 hover:border-violet-400 md:scale-105"
+          ? "border-violet-500 bg-slate-900 shadow-lg shadow-violet-500/10 hover:border-violet-400"
           : "border-slate-800 bg-slate-950 hover:border-violet-500/50"
       }`}
     >
@@ -46,10 +46,7 @@ function PlanCard({ plan }: PlanCardProps) {
         ))}
       </ul>
 
-      <Button
-        href={whatsapp_url}
-        className="mt-8 w-full"
-      >
+      <Button href={whatsapp_url} className="mt-8 w-full">
         Elegir plan
       </Button>
     </article>
@@ -57,4 +54,3 @@ function PlanCard({ plan }: PlanCardProps) {
 }
 
 export default PlanCard;
-

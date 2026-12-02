@@ -3,6 +3,9 @@ import Container from "../common/Container";
 import { contact } from "../../data/contact";
 
 function Footer() {
+  const navigation_link_classes =
+    "text-sm text-slate-400 transition-colors duration-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950";
+
   return (
     <footer className="border-t border-slate-800 bg-slate-950">
       <Container>
@@ -10,7 +13,7 @@ function Footer() {
           <div>
             <a
               href="#inicio"
-              className="text-xl font-bold tracking-tight text-white"
+              className="rounded-sm text-xl font-bold tracking-tight text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
             >
               IRON<span className="text-violet-500">PULSE</span>
             </a>
@@ -27,35 +30,35 @@ function Footer() {
             </h3>
 
             <nav className="mt-4 flex flex-col gap-3">
-              <a href="#nosotros" className="text-sm text-slate-400 transition-colors hover:text-white">
+              <a href="#nosotros" className={navigation_link_classes}>
                 Nosotros
               </a>
 
-              <a href="#servicios" className="text-sm text-slate-400 transition-colors hover:text-white">
+              <a href="#servicios" className={navigation_link_classes}>
                 Servicios
               </a>
 
-              <a href="#planes" className="text-sm text-slate-400 transition-colors hover:text-white">
+              <a href="#planes" className={navigation_link_classes}>
                 Planes
               </a>
 
-              <a href="#entrenadores" className="text-sm text-slate-400 transition-colors hover:text-white">
+              <a href="#entrenadores" className={navigation_link_classes}>
                 Entrenadores
               </a>
 
-              <a href="#horarios" className="text-sm text-slate-400 transition-colors hover:text-white">
+              <a href="#horarios" className={navigation_link_classes}>
                 Horarios
               </a>
 
-              <a href="#testimonios" className="text-sm text-slate-400 transition-colors hover:text-white">
+              <a href="#testimonios" className={navigation_link_classes}>
                 Testimonios
               </a>
 
-              <a href="#ubicacion" className="text-sm text-slate-400 transition-colors hover:text-white">
+              <a href="#ubicacion" className={navigation_link_classes}>
                 Ubicación
               </a>
 
-              <a href="#contacto" className="text-sm text-slate-400 transition-colors hover:text-white">
+              <a href="#contacto" className={navigation_link_classes}>
                 Contacto
               </a>
             </nav>

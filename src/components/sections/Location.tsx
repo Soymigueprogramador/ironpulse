@@ -161,7 +161,7 @@ function Location() {
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <a
             href={`tel:+${contact.whatsappNumber}`}
-            className="group flex min-w-0 items-center gap-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-5 transition-all duration-300 hover:border-violet-500/50 hover:bg-slate-900"
+            className="group flex min-w-0 items-center gap-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-5 transition-all duration-200 hover:border-violet-500/50 hover:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
           >
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-500/10 text-violet-400 transition-colors group-hover:bg-violet-500/20">
               <Phone size={21} />
@@ -179,7 +179,7 @@ function Location() {
 
           <a
             href={`mailto:${contact.email}`}
-            className="group flex min-w-0 items-center gap-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-5 transition-all duration-300 hover:border-violet-500/50 hover:bg-slate-900"
+            className="group flex min-w-0 items-center gap-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-5 transition-all duration-200 hover:border-violet-500/50 hover:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
           >
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-500/10 text-violet-400 transition-colors group-hover:bg-violet-500/20">
               <Mail size={21} />

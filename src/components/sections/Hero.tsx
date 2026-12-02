@@ -1,12 +1,11 @@
-import { motion } from "framer-motion";
-
+import { motion, useReducedMotion } from "framer-motion";
 import Container from "../common/Container";
-
 import PageSection from "../layout/PageSection";
-
 import Button from "../common/Button";
 
 function Hero() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <PageSection className="relative flex min-h-[calc(100vh-5rem)] items-center overflow-hidden">
       <div
@@ -23,9 +22,18 @@ function Hero() {
         <motion.div
           id="inicio"
           className="relative max-w-4xl scroll-mt-20"
-          initial={{ opacity: 0, y: 30 }}
+          initial={
+            shouldReduceMotion ? false : { opacity: 0, y: 16 }
+          }
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
+          transition={
+            shouldReduceMotion
+              ? { duration: 0 }
+              : {
+                  duration: 0.45,
+                  ease: [0.22, 1, 0.36, 1],
+                }
+          }
         >
           <span className="mb-4 block text-sm font-semibold uppercase tracking-[0.2em] text-violet-500">
             Entrenamiento de alto rendimiento
@@ -49,7 +57,9 @@ function Hero() {
               onClick={() =>
                 document
                   .getElementById("servicios")
-                  ?.scrollIntoView({ behavior: "smooth" })
+                  ?.scrollIntoView({
+                    behavior: shouldReduceMotion ? "auto" : "smooth",
+                  })
               }
             >
               Conocer más

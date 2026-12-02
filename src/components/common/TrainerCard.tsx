@@ -23,7 +23,7 @@ function TrainerCard({ trainer }: TrainerCardProps) {
   ].filter((social) => social.url);
 
   return (
-    <article className="overflow-hidden rounded-xl border border-slate-800 bg-slate-900/50 transition-all duration-300 hover:-translate-y-1 hover:border-violet-500/50">
+    <article className="overflow-hidden rounded-xl border border-slate-800 bg-slate-900/50 transition-all duration-200 hover:-translate-y-1 hover:border-violet-500/50 motion-reduce:transform-none motion-reduce:transition-none">
       <div className="h-64 overflow-hidden bg-slate-800">
         <img
           src={trainer.image}
@@ -51,7 +51,7 @@ function TrainerCard({ trainer }: TrainerCardProps) {
                 rel="noopener noreferrer"
                 aria-label={`${name} de ${trainer.name}`}
                 title={name}
-                className="text-slate-400 transition-colors hover:text-violet-400"
+                className="rounded-sm text-slate-400 transition-colors duration-200 hover:text-violet-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-4 focus-visible:ring-offset-slate-900"
               >
                 <Globe size={20} aria-hidden="true" />
               </a>
