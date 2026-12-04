@@ -1,18 +1,40 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type {
+  AnchorHTMLAttributes,
+  ButtonHTMLAttributes,
+  ReactNode,
+} from "react";
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface ButtonBaseProps {
   children: ReactNode;
   variant?: "primary" | "secondary";
-  href?: string;
+  className?: string;
 }
 
-function Button({
-  children,
-  variant = "primary",
-  className = "",
-  href,
-  ...props
-}: ButtonProps) {
+type ButtonProps = ButtonBaseProps &
+  (
+    | ({
+        href: string;
+      } & Omit<
+        AnchorHTMLAttributes<HTMLAnchorElement>,
+        keyof ButtonBaseProps | "href"
+      >)
+    | ({
+        href?: undefined;
+      } & Omit<
+        ButtonHTMLAttributes<HTMLButtonElement>,
+        keyof ButtonBaseProps
+      >)
+  );
+
+function Button(props: ButtonProps) {
+  const {
+    children,
+    variant = "primary",
+    className = "",
+    href,
+    ...rest
+  } = props;
+
   const base_classes =
     "inline-flex items-center justify-center rounded-lg px-6 py-3 text-sm font-semibold transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 active:scale-[0.98] motion-reduce:transform-none disabled:cursor-not-allowed disabled:opacity-70 disabled:active:scale-100";
 
@@ -32,6 +54,7 @@ function Button({
         rel={
           href.startsWith("https://wa.me/") ? "noopener noreferrer" : undefined
         }
+        {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}
       >
         {children}
       </a>
@@ -39,7 +62,10 @@ function Button({
   }
 
   return (
-    <button className={button_classes} {...props}>
+    <button
+      className={button_classes}
+      {...(rest as ButtonHTMLAttributes<HTMLButtonElement>)}
+    >
       {children}
     </button>
   );

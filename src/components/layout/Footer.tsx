@@ -109,7 +109,7 @@ function Footer() {
         </div>
 
         <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-800 py-6 text-center sm:flex-row">
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-slate-400">
             © {new Date().getFullYear()} IRONPULSE. Todos los derechos
             reservados.
           </p>
@@ -118,7 +118,7 @@ function Footer() {
             href="https://nuevo-portfolio.onrender.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm text-slate-500 transition-colors hover:text-violet-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+            className="text-sm text-slate-400 transition-colors hover:text-violet-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
           >
             Conocé al desarrollador
             <span className="ml-1 text-violet-500">↗</span>

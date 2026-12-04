@@ -21,7 +21,7 @@ const contactSchema = z.object({
 type ContactFormData = z.infer<typeof contactSchema>;
 
 const fieldClass = (hasError: boolean) =>
-  `w-full rounded-xl border bg-slate-950 px-4 py-3 text-white outline-none transition-colors placeholder:text-slate-500 focus:border-violet-500 ${
+  `w-full rounded-xl border bg-slate-950 px-4 py-3 text-white outline-none transition-colors placeholder:text-slate-400 focus:border-violet-500 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 ${
     hasError ? "border-red-500" : "border-slate-700"
   }`;
 
@@ -57,14 +57,21 @@ export default function Contact() {
   };
 
   return (
-    <section id="contacto" className="bg-slate-950 px-4 py-20 sm:px-6 lg:px-8">
+    <section
+      id="contacto"
+      aria-labelledby="contacto-titulo"
+      className="bg-slate-950 px-4 py-20 sm:px-6 lg:px-8"
+    >
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto mb-12 max-w-2xl text-center">
           <span className="mb-4 inline-block rounded-full border border-violet-500/30 bg-violet-500/10 px-4 py-2 text-sm font-medium text-violet-400">
             CONTACTO
           </span>
 
-          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <h2
+            id="contacto-titulo"
+            className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl"
+          >
             Empezá tu transformación
           </h2>
 
@@ -95,6 +102,7 @@ export default function Contact() {
 
           <form
             onSubmit={handleSubmit(onSubmit)}
+            aria-label="Formulario de contacto"
             noValidate
             className="space-y-6"
           >
@@ -111,6 +119,7 @@ export default function Contact() {
                   type="text"
                   autoComplete="name"
                   placeholder="Tu nombre"
+                  required
                   aria-invalid={Boolean(errors.nombre)}
                   aria-describedby={errors.nombre ? "nombre-error" : undefined}
                   className={fieldClass(Boolean(errors.nombre))}
@@ -135,6 +144,7 @@ export default function Contact() {
                   type="email"
                   autoComplete="email"
                   placeholder="tu@email.com"
+                  required
                   aria-invalid={Boolean(errors.email)}
                   aria-describedby={errors.email ? "email-error" : undefined}
                   className={fieldClass(Boolean(errors.email))}
@@ -152,7 +162,7 @@ export default function Contact() {
                   htmlFor="telefono"
                   className="mb-2 block text-sm font-medium text-slate-200"
                 >
-                  Teléfono <span className="text-slate-500">(opcional)</span>
+                  Teléfono <span className="text-slate-400">(opcional)</span>
                 </label>
                 <input
                   id="telefono"
@@ -180,6 +190,7 @@ export default function Contact() {
                 </label>
                 <select
                   id="motivo"
+                  required
                   aria-invalid={Boolean(errors.motivo)}
                   aria-describedby={errors.motivo ? "motivo-error" : undefined}
                   className={fieldClass(Boolean(errors.motivo))}
@@ -210,6 +221,7 @@ export default function Contact() {
                 id="mensaje"
                 rows={5}
                 placeholder="Contanos cómo podemos ayudarte..."
+                required
                 aria-invalid={Boolean(errors.mensaje)}
                 aria-describedby={errors.mensaje ? "mensaje-error" : undefined}
                 className={`${fieldClass(Boolean(errors.mensaje))} resize-y`}

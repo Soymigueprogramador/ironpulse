@@ -35,7 +35,7 @@ function PlanCard({ plan }: PlanCardProps) {
         <span className="text-3xl font-bold text-white">
           ${plan.price.toLocaleString("es-AR")}
         </span>
-        <span className="ml-2 text-sm text-slate-500">/ mes</span>
+        <span className="ml-2 text-sm text-slate-400">/ mes</span>
       </div>
 
       <ul className="mt-6 flex flex-1 flex-col gap-3">

@@ -7,7 +7,7 @@ function Stats() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <PageSection>
+    <PageSection aria-label="Estadísticas de IronPulse">
       <Container>
         <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-slate-800 bg-slate-800 lg:grid-cols-4">
           {stats.map((stat, index) => (

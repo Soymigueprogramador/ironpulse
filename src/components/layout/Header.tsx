@@ -35,7 +35,10 @@ function Header() {
             IRON<span className="text-violet-500">PULSE</span>
           </a>
 
-          <nav className="hidden items-center gap-5 xl:flex">
+          <nav
+            aria-label="Navegación principal"
+            className="hidden items-center gap-5 xl:flex"
+          >
             {navigation_links.map((link) => (
               <a
                 key={link.href}
@@ -55,13 +58,18 @@ function Header() {
             onClick={() => set_menu_open(!menu_open)}
             aria-label={menu_open ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={menu_open}
+            aria-controls="menu-movil"
           >
             {menu_open ? "Cerrar" : "Menú"}
           </button>
         </div>
 
         {menu_open && (
-          <nav className="border-t border-slate-800 py-4 xl:hidden">
+          <nav
+            id="menu-movil"
+            aria-label="Navegación móvil"
+            className="border-t border-slate-800 py-4 xl:hidden"
+          >
             <div className="flex flex-col gap-4">
               {navigation_links.map((link) => (
                 <a
